@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "taegis-mcp"
+version = "0.1.0"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp[cli]>=1.27.2,<2",
+    "taegis-magic",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "ruff",
+    "mypy",
+]
+
+[project.scripts]
+taegis-mcp = "taegis_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/taegis_mcp"]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+pythonVersion = "3.11"
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.411",
+]
